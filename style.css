@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8d7a6;
+  padding: 20px 30px;
+}
+
+.logo {
+  border: 2px solid black;
+  border-radius: 50%;
+  padding: 20px 10px;
+  background-color: white; /* isi lingkaran putih */
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2); /* efek lembut di pinggiran */
+}
+
+
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+}
+
+/* Section umum */
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* Hero */
+.hero {
+  background-color: #cfe3ff;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Services */
+.services {
+  background-color: #fff2cc;
+}
+
+.services button {
+  margin-bottom: 30px;
+  padding: 10px 20px;
+  border: 2px solid black;
+  border-radius: 8px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.service-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.service-boxes .box {
+  width: 25%;
+  min-width: 200px;
+}
+
+/* About */
+.about {
+  background-color: #e5d4ef;
+}
+
+.about button {
+  margin-bottom: 20px;
+  padding: 8px 20px;
+  border: 2px solid black;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.about-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.about .text, .about .image {
+  width: 35%;
+  min-width: 250px;
+}
+
+.about .placeholder {
+  width: 100%;
+  height: 100px;
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 20px 20px 50% 50%;
+}
+
+/* Contact */
+.contact {
+  background-color: #d9ead3; /* hijau muda */
+  padding: 60px 20px;
+  text-align: center;
+  border: 1px solid #c0c0c0;
+}
+
+.contact button {
+  margin-bottom: 20px;
+  padding: 8px 20px;
+  border: 1px solid black;
+  border-radius: 8px;
+  background-color: white;
+  cursor: default;
+}
+
+.contact .form {
+  background-color: #d9ead3;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Input sejajar */
+.contact .form .row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 60%;
+}
+
+.contact input, .contact textarea {
+  border: 1px solid #000;
+  border-radius: 6px;
+  padding: 8px;
+  width: 100%;
+}
+
+.contact textarea {
+  width: 60%;
+  height: 80px;
+  border-radius: 8px;
+}
+
+.kirim {
+  background: linear-gradient(to right, #66b3ff, #007bff);
+  color: white;
+  border: none;
+  padding: 8px 25px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.kirim:hover {
+  background: linear-gradient(to right, #3399ff, #0056b3);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .contact .form .row {
+    flex-direction: column;
+    width: 80%;
+  }
+  .contact textarea {
+    width: 80%;
+  }
+}
+
+
+
+/* Footer */
+.footer {
+  background-color: #f8d7a6;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 768px) {
+  .service-boxes, .about-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-boxes .box, 
+  .about .text, 
+  .about .image {
+    width: 80%;
+  }
+
+  .contact input, .contact textarea {
+    width: 80%;
+  }
+}
