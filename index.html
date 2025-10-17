@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATARIKA Decoration - Wedding Decoration</title>
+  <!-- Bootstrap 5.3.8 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* CSS yang sudah ada sebelumnya */
+    :root {
+      --dark-blue: #0f1b3a;
+      --medium-blue: #1e2a5a;
+      --purple: #6a11cb;
+      --light-purple: #8a2be2;
+      --gold: #ffd700;
+      --light-gold: #ffed4e;
+      --white: #ffffff;
+      --light-gray: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--white);
+      line-height: 1.6;
+      background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 50%, var(--purple) 100%);
+      min-height: 100vh;
+      opacity: 0;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========== LOADING SCREEN ========== */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 50%, var(--purple) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    .loading-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-content {
+      text-align: center;
+      transform: translateY(-50px);
+    }
+
+    .loading-logo {
+      margin-bottom: 2rem;
+    }
+
+    .logo-text-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-text-loading .logo-main-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .logo-text-loading .logo-sub-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255, 215, 0, 0.3);
+      border-top: 3px solid var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* ========== NAVBAR PERBAIKAN ========== */
+    .custom-navbar {
+      background: rgba(15, 27, 58, 0.98) !important;
+      backdrop-filter: blur(15px);
+      padding: 12px 0 !important;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+      min-height: 80px;
+      transform: translateY(-100%);
+      animation: slideDown 0.8s ease-out 0.5s forwards;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      font-size: 1rem;
+      padding: 8px 16px !important;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--gold) !important;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ========== LOGO CONTAINER PERBAIKAN ========== */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      margin-right: 15px;
+    }
+
+    .logo-image {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      filter: brightness(1.1) contrast(1.2);
+      transition: all 0.3s ease;
+    }
+
+    /* Tulisan di sebelah logo */
+    .brand-text-container {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      margin-left: 12px;
+    }
+
+    .brand-main-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--white);
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Fallback text jika gambar tidak load */
+    .logo-text-fallback {
+      display: none;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .logo-text-fallback .logo-main-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text-fallback .logo-sub-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--white);
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo-image:not([src]),
+    .logo-image[src=""],
+    .logo-image.error + .logo-text-fallback {
+      display: flex;
+    }
+
+    /* Navbar Brand Alignment */
+    .navbar-brand {
+      display: flex !important;
+      align-items: center !important;
+      padding: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    /* Navbar Toggler */
+    .navbar-toggler {
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      padding: 6px 10px;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 215, 0, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      width: 1.2em;
+      height: 1.2em;
+    }
+
+    /* ========== HERO SECTION DENGAN TRANSISI ========== */
+    .hero-section {
+      background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 30%, var(--purple) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+      opacity: 0;
+      animation: heroFadeIn 1.2s ease-out 0.8s forwards;
+    }
+
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+      opacity: 0.1;
+      animation: backgroundZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes backgroundZoom {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.1);
+      }
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      line-height: 1.1;
+      opacity: 0;
+      animation: titleFadeIn 1s ease-out 1.2s forwards;
+    }
+
+    @keyframes titleFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      color: var(--white);
+      opacity: 0.9;
+      max-width: 600px;
+      opacity: 0;
+      animation: subtitleFadeIn 1s ease-out 1.4s forwards;
+    }
+
+    @keyframes subtitleFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: buttonsFadeIn 1s ease-out 1.6s forwards;
+    }
+
+    @keyframes buttonsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-primary-custom {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+      color: var(--dark-blue) !important;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      font-size: 0.95rem;
+    }
+
+    .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+      color: var(--dark-blue) !important;
+    }
+
+    .btn-secondary-custom {
+      background: transparent;
+      color: var(--gold) !important;
+      border: 2px solid var(--gold);
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary-custom:hover {
+      background: var(--gold);
+      color: var(--dark-blue) !important;
+      transform: translateY(-3px);
+    }
+
+    /* ========== SERVICES SECTION ========== */
+    .services-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--medium-blue) 0%, var(--purple) 100%);
+      position: relative;
+    }
+
+    .service-card {
+      border: none;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: var(--gold);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .service-card .card-title {
+      color: var(--gold);
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .service-card .card-text {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+    }
+
+    .service-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .service-link:hover {
+      color: var(--light-gold);
+      transform: translateX(5px);
+    }
+
+    /* ========== CATALOG SECTION ========== */
+    .catalog-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--dark-blue) 100%);
+    }
+
+    .catalog-filter {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      margin: 0 5px 10px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--dark-blue);
+      border-color: var(--gold);
+    }
+
+    .catalog-item {
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .catalog-card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .catalog-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .catalog-card:hover .catalog-image {
+      transform: scale(1.05);
+    }
+
+    .catalog-content {
+      padding: 1.5rem;
+    }
+
+    .catalog-title {
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .catalog-details {
+      margin-bottom: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .detail-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .detail-value {
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .budget-info {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .budget-title {
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .budget-range {
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .free-items {
+      background: rgba(106, 17, 203, 0.1);
+      border: 1px solid rgba(106, 17, 203, 0.2);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .free-title {
+      color: var(--light-purple);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .free-item {
+      color: var(--white);
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .catalog-note {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ========== ABOUT SECTION ========== */
+    .about-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--dark-blue) 100%);
+    }
+
+    .about-intro {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+    }
+
+    .about-subtitle {
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .about-text {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .features-list {
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(10px);
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-right: 1rem;
+      margin-top: 0.2rem;
+    }
+
+    .feature-item h5 {
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .feature-item p {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .about-image-container {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .experience-badge {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+      color: var(--dark-blue);
+      padding: 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    }
+
+    .years {
+      font-size: 2.5rem;
+      font-weight: bold;
+      display: block;
+      line-height: 1;
+    }
+
+    .experience-badge .text {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .contact-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-info {
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(10px);
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-right: 1rem;
+      width: 40px;
+    }
+
+    .contact-item h5 {
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .contact-item p {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .custom-input,
+    .custom-textarea {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      color: var(--white);
+      padding: 15px 20px;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .custom-input:focus,
+    .custom-textarea:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.1);
+      color: var(--white);
+    }
+
+    .custom-input::placeholder,
+    .custom-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ========== FOOTER ========== */
+    .footer-section {
+      background: linear-gradient(135deg, var(--dark-blue) 0%, #0a1429 100%);
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-brand .logo-container {
+      margin-right: 15px;
+    }
+
+    .footer-brand .brand-text-container {
+      margin-left: 12px;
+    }
+
+    .brand-tagline {
+      color: var(--gold);
+      font-style: italic;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-text {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .footer-title {
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      transform: translateX(5px);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .social-link:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(5px);
+    }
+
+    .social-link i {
+      margin-right: 0.8rem;
+      font-size: 1.2rem;
+      width: 20px;
+    }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .copyright {
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ========== SECTION TITLE ========== */
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+      border-radius: 2px;
+    }
+
+    .text-center .section-title::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+
+    /* ========== RESPONSIVE DESIGN ========== */
+    @media (max-width: 768px) {
+      .custom-navbar {
+        padding: 10px 0 !important;
+        min-height: 70px;
+      }
+      
+      .logo-image {
+        width: 40px;
+        height: 40px;
+      }
+      
+      .brand-text-container {
+        margin-left: 10px;
+      }
+      
+      .brand-main-text {
+        font-size: 1.2rem;
+      }
+      
+      .brand-sub-text {
+        font-size: 0.65rem;
+      }
+      
+      .hero-section {
+        margin-top: 70px;
+        min-height: 80vh;
+      }
+      
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .btn-primary-custom,
+      .btn-secondary-custom {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+      
+      .about-image {
+        height: 300px;
+        margin-top: 2rem;
+      }
+      
+      .experience-badge {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin-top: 1rem;
+        display: inline-block;
+      }
+      
+      .contact-card {
+        padding: 2rem;
+      }
+      
+      .footer-brand {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-brand .logo-container {
+        margin-right: 0;
+        margin-bottom: 1rem;
+      }
+      
+      .footer-brand .brand-text-container {
+        margin-left: 0;
+      }
+      
+      .navbar-nav .nav-link {
+        margin: 0;
+        padding: 10px 15px !important;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .services-section,
+      .about-section,
+      .contact-section,
+      .catalog-section {
+        padding: 60px 0;
+      }
+      
+      .brand-main-text {
+        font-size: 1.1rem;
+      }
+      
+      .brand-sub-text {
+        font-size: 0.6rem;
+      }
+      
+      .logo-image {
+        width: 35px;
+        height: 35px;
+      }
+      
+      .custom-navbar {
+        min-height: 65px;
+      }
+      
+      .hero-section {
+        margin-top: 65px;
+      }
+      
+      .logo-text-loading .logo-main-text {
+        font-size: 2.5rem;
+      }
+      
+      .logo-text-loading .logo-sub-text {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <div class="logo-text-loading">
+          <span class="logo-main-text">MATARIKA</span>
+          <span class="logo-sub-text">DECORATION</span>
+        </div>
+      </div>
+      <div class="loading-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#home">
+        <!-- Logo dengan Gambar -->
+        <div class="logo-container">
+          <img src="D:\IGNAS_20236026\latihan-web\assets\image\logo.png" alt="MATARIKA Decoration Logo" class="logo-image">
+          <!-- Fallback text jika gambar tidak load -->
+          <div class="logo-text-fallback">
+            <span class="logo-main-text">MATARIKA</span>
+            <span class="logo-sub-text">DECORATION</span>
+          </div>
+        </div>
+        <!-- Tulisan di sebelah logo -->
+        <div class="brand-text-container">
+          <span class="brand-main-text">MATARIKA</span>
+          <span class="brand-sub-text">DECORATION</span>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#catalog">Catalog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-overlay">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="hero-title">Creating Unforgettable Wedding Moments</h1>
+            <p class="hero-subtitle">MATARIKA Decoration menghadirkan dekorasi pernikahan yang elegan dan memukau untuk hari spesial Anda.</p>
+            <div class="hero-buttons">
+              <a href="#contact" class="btn btn-primary-custom btn-lg me-3" data-aos="fade-right" data-aos-delay="300">Konsultasi Sekarang</a>
+              <a href="#catalog" class="btn btn-secondary-custom btn-lg" data-aos="fade-left" data-aos-delay="300">Lihat Katalog</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <h2 class="section-title text-center" data-aos="fade-up">Our Services</h2>
+      <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="200">Layanan lengkap untuk mewujudkan pernikahan impian Anda</p>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card service-card shadow">
+            <div class="card-body text-center p-4">
+              <div class="service-icon">
+                <i class="fas fa-heart"></i>
+              </div>
+              <h4 class="card-title">Dekorasi Pernikahan</h4>
+              <p class="card-text">Kami menciptakan dekorasi pernikahan yang indah dan personal sesuai dengan tema dan impian Anda.</p>
+              <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+          <div class="card service-card shadow">
+            <div class="card-body text-center p-4">
+              <div class="service-icon">
+                <i class="fas fa-couch"></i>
+              </div>
+              <h4 class="card-title">Pelaminan & Backdrop</h4>
+              <p class="card-text">Desain pelaminan eksklusif dan backdrop yang memukau untuk menciptakan momen tak terlupakan.</p>
+              <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="card service-card shadow">
+            <div class="card-body text-center p-4">
+              <div class="service-icon">
+                <i class="fas fa-ring"></i>
+              </div>
+              <h4 class="card-title">Aksesoris Pernikahan</h4>
+              <p class="card-text">Berbagai aksesoris dekoratif untuk melengkapi dan menyempurnakan dekorasi pernikahan Anda.</p>
+              <a href="#" class="service-link">Selengkapnya <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- Catalog Section -->
+  <section id="catalog" class="catalog-section">
+    <div class="container">
+      <h2 class="section-title text-center" data-aos="fade-up">Premium Package</h2>
+      <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="200">
+        Paket premium dekorasi pernikahan dengan kualitas terbaik untuk hari spesial Anda
+      </p>
+      
+      <!-- Catalog Items -->
+      <div class="row g-4" id="catalogItems">
+        <!-- Korean Floor Decor -->
+        <div class="col-lg-4 col-md-6 catalog-item">
+          <div class="catalog-card" data-aos="fade-up" data-aos-delay="400">
+            <img src="D:\IGNAS_20236026\latihan-web\assets\image\koreann .png" alt="Korean Floor Decor" class="catalog-image">
+            <div class="catalog-content">
+              <h3 class="catalog-title">Korean Floor Decor</h3>
+              <div class="package-type">Artificial Flowers</div>
+              
+              <div class="price-section">
+                <div class="price-artificial">
+                  <span class="price-label">Harga:</span>
+                  <span class="price-value">Rp 1.000.000</span>
+                </div>
+              </div>
+
+              <div class="features-list">
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Arch & Isle</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">2 Kursi tiffany / crossback</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Initial/costume (opsional)</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Karpet</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Lighting</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Include jasa bongkar pasang</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Open request theme color</span>
+                </div>
+              </div>
+
+              <div class="free-section">
+                <div class="free-title">GRATIS:</div>
+                <div class="free-item">Welcome sign acrylic</div>
+                <div class="free-item">Sewa ring box</div>
+              </div>
+
+              <div class="note-section">
+                <p class="note-text">Note: Belum termasuk transport</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium Package 1 -->
+        <div class="col-lg-4 col-md-6 catalog-item">
+          <div class="catalog-card" data-aos="fade-up" data-aos-delay="500">
+            <img src="D:\IGNAS_20236026\latihan-web\assets\image\premium.png" alt="Premium Package 1" class="catalog-image">
+            <div class="catalog-content">
+              <h3 class="catalog-title">Premium Package 1</h3>
+              <div class="package-type">Artificial / Fresh Flowers</div>
+              
+              <div class="price-section">
+                <div class="price-artificial">
+                  <span class="price-label">Artificial:</span>
+                  <span class="price-value">Rp 1.200.000</span>
+                </div>
+                <div class="price-fresh">
+                  <span class="price-label">Fresh Start:</span>
+                  <span class="price-value">Rp 3.500.000</span>
+                </div>
+              </div>
+
+              <div class="features-list">
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Backdrop wooden 3 meter, dapat diupgrade</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">2 standing flowers</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">2 Kursi tiffany / crossback</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Initial/costume</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Karpet</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Lighting</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Include jasa bongkar pasang</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-check feature-icon"></i>
+                  <span class="feature-text">Open request theme color</span>
+                </div>
+              </div>
+
+              <div class="free-section">
+                <div class="free-title">GRATIS:</div>
+                <div class="free-item">Welcome sign acrylic</div>
+                <div class="free-item">Sewa ring box</div>
+              </div>
+
+              <div class="note-section">
+                <p class="note-text">Note: Belum termasuk transport</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="section-title text-start">About Us</h2>
+          <p class="about-intro">MATARIKA Decoration telah dipercaya oleh ratusan pasangan untuk mewujudkan dekorasi pernikahan impian mereka.</p>
+          
+          <h3 class="about-subtitle">Mengapa Memilih Kami?</h3>
+          <p class="about-text">Dengan pengalaman lebih dari 5 tahun di industri dekorasi pernikahan, kami memahami setiap detail yang membuat hari pernikahan Anda sempurna.</p>
+          
+          <div class="features-list">
+            <div class="feature-item" data-aos="fade-right" data-aos-delay="200">
+              <i class="fas fa-check-circle feature-icon"></i>
+              <div>
+                <h5>Desain Eksklusif</h5>
+                <p>Kustomisasi sesuai tema dan kepribadian Anda</p>
+              </div>
+            </div>
+            <div class="feature-item" data-aos="fade-right" data-aos-delay="300">
+              <i class="fas fa-check-circle feature-icon"></i>
+              <div>
+                <h5>Bahan Berkualitas</h5>
+                <p>Menggunakan material premium dan tahan lama</p>
+              </div>
+            </div>
+            <div class="feature-item" data-aos="fade-right" data-aos-delay="400">
+              <i class="fas fa-check-circle feature-icon"></i>
+              <div>
+                <h5>Tim Profesional</h5>
+                <p>Berpengalaman dan penuh kreativitas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="about-image-container">
+            <img src="D:\IGNAS_20236026\latihan-web\assets\image\gambar.png" alt="Wedding Decoration" class="about-image">
+            <div class="experience-badge" data-aos="zoom-in" data-aos-delay="500">
+              <span class="years">5+</span>
+              <span class="text">Tahun<br>Pengalaman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="contact-card" data-aos="fade-up">
+            <div class="row">
+              <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                <h2 class="section-title text-start">Contact Us</h2>
+                <p class="contact-subtitle">Konsultasikan kebutuhan dekorasi pernikahan Anda dengan tim kami.</p>
+                
+                <div class="contact-info">
+                  <div class="contact-item">
+                    <i class="fas fa-phone contact-icon"></i>
+                    <div>
+                      <h5>Telepon</h5>
+                      <p>+62 811-9140-712</p>
+                    </div>
+                  </div>
+                  <div class="contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <div>
+                      <h5>DM Instagram</h5>
+                      <p>@matarikadecoration</p>
+                    </div>
+                  </div>
+                  <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <div>
+                      <h5>Alamat</h5>
+                      <p>Jl. Wedding Decoration No. 123, Jakarta</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <form class="contact-form">
+                  <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                      <input type="text" class="form-control custom-input" placeholder="Nama Lengkap" required>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control custom-input" placeholder="Email" required>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <input type="text" class="form-control custom-input" placeholder="Subjek" required>
+                  </div>
+                  <div class="mb-4">
+                    <textarea class="form-control custom-textarea" rows="5" placeholder="Pesan" required></textarea>
+                  </div>
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">Kirim Pesan</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="footer-brand">
+            <div class="logo-container">
+              <img src="D:\IGNAS_20236026\latihan-web\assets\image\logo.png" alt="MATARIKA Decoration Logo" class="logo-image">
+              <div class="logo-text-fallback">
+                <span class="logo-main-text">MATARIKA</span>
+                <span class="logo-sub-text">DECORATION</span>
+              </div>
+            </div>
+            <div class="brand-text-container">
+              <span class="brand-main-text">MATARIKA</span>
+              <span class="brand-sub-text">DECORATION</span>
+            </div>
+          </div>
+          <p class="footer-text">Spesialis dekorasi pernikahan yang menghadirkan keindahan dan kemewahan untuk hari spesial Anda.</p>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#catalog">Catalog</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+          <h5 class="footer-title">Services</h5>
+          <ul class="footer-links">
+            <li><a href="#">Wedding Decoration</a></li>
+            <li><a href="#">Pelaminan Design</a></li>
+            <li><a href="#">Backdrop Custom</a></li>
+            <li><a href="#">Wedding Accessories</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-3 col-md-4">
+          <h5 class="footer-title">Connect With Us</h5>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i class="fab fa-instagram"></i>
+              <span>Instagram</span>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-facebook"></i>
+              <span>Facebook</span>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-whatsapp"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-tiktok"></i>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="copyright">&copy; 2024 MATARIKA Decoration. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <div class="footer-bottom-links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Custom JS -->
+  <script>
+    // Loading Screen dan Transisi
+    document.addEventListener('DOMContentLoaded', function() {
+        // Inisialisasi AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Loading screen
+        const loadingScreen = document.getElementById('loadingScreen');
+        
+        // Simulasi loading
+        setTimeout(() => {
+            loadingScreen.classList.add('fade-out');
+            
+            // Hapus loading screen setelah animasi selesai
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        }, 2000);
+
+        // Smooth scrolling untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar active state update
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Form submission handling
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simpan data form (bisa diganti dengan AJAX request)
+                const formData = new FormData(this);
+                const formObject = {};
+                formData.forEach((value, key) => {
+                    formObject[key] = value;
+                });
+                
+                // Tampilkan pesan sukses
+                alert('Terima kasih! Pesan Anda telah berhasil dikirim. Kami akan menghubungi Anda segera.');
+                this.reset();
+            });
+        }
+
+        // Add hover effects to service cards
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Parallax effect untuk hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-section');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Catalog Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const catalogItems = document.querySelectorAll('.catalog-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Show/hide catalog items based on filter
+                catalogItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    });
+
+    // Refresh page dengan smooth transition
+    window.addEventListener('beforeunload', function() {
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.3s ease-in-out';
+    });
+
+    // Handle page refresh
+    if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+        document.body.style.animation = 'none';
+        setTimeout(() => {
+            document.body.style.animation = 'fadeIn 1s ease-in-out forwards';
+        }, 100);
+    }
+  </script>
+</body>
+</html>
