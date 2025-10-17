@@ -46,10 +46,12 @@ body {
   height: 100%;
   background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 50%, var(--purple) 100%);
   display: flex;
+  flex-direction: column; /* biar vertikal rapi */
   justify-content: center;
   align-items: center;
   z-index: 9999;
   transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+  padding: 2rem; /* jaga jarak aman di layar kecil */
 }
 
 .loading-screen.fade-out {
@@ -59,7 +61,9 @@ body {
 
 .loading-content {
   text-align: center;
-  transform: translateY(-50px);
+  transform: translateY(0); /* HAPUS efek naik -50px supaya pas tengah */
+  width: 90%;
+  max-width: 400px; /* batasi supaya tidak besar di layar lebar */
 }
 
 .loading-logo {
@@ -73,32 +77,17 @@ body {
 }
 
 .logo-text-loading .logo-main-text {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: 3rem;
-  color: var(--gold);
-  line-height: 1;
-  margin-bottom: 0.5rem;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  font-size: clamp(2rem, 6vw, 3rem); /* ukuran otomatis */
 }
 
+
 .logo-text-loading .logo-sub-text {
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 1.2rem;
-  color: var(--white);
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  font-size: clamp(1rem, 3vw, 1.2rem); /* ukuran otomatis */
 }
 
 .loading-spinner {
-  width: 50px;
-  height: 50px;
-  border: 3px solid rgba(255, 215, 0, 0.3);
-  border-top: 3px solid var(--gold);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto;
+  width: clamp(40px, 10vw, 60px);
+  height: clamp(40px, 10vw, 60px);
 }
 
 @keyframes spin {
@@ -470,305 +459,99 @@ h1, h2, h3, h4, h5, h6 {
 /* ========== CATALOG SECTION ========== */
 .catalog-section {
   padding: 100px 0;
-  background: linear-gradient(135deg, var(--purple) 0%, var(--dark-blue) 100%);
+  background: linear-gradient(135deg, var(--medium-blue) 0%, var(--dark-blue) 100%);
 }
 
-.catalog-filter {
+.catalog-section .section-title {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.catalog-section .section-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
   margin-bottom: 3rem;
-  text-align: center;
 }
 
-.filter-btn {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 8px 20px;
-  margin: 0 5px 10px;
-  border-radius: 25px;
-  transition: all 0.3s ease;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background: var(--gold);
-  color: var(--dark-blue);
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
-
-.catalog-item {
-  margin-bottom: 30px;
-  transition: all 0.3s ease;
-  opacity: 1;
-  transform: scale(1);
-}
-
-.catalog-item.hidden {
-  display: none;
-}
-
-.catalog-card {
+/* Card Style */
+.catalog-section .service-card {
   border: none;
   border-radius: 20px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
   transition: all 0.3s ease;
-  height: 100%;
-  position: relative;
+  min-height: 620px; /* tinggi card agar teks tidak terlalu rapat */
+  padding: 2rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
-.catalog-card:hover {
+.catalog-section .service-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.12);
 }
 
+/* Gambar dalam card */
 .catalog-image {
   width: 100%;
-  height: 250px;
+  aspect-ratio: 1 / 1; /* proporsi natural landscape */
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.catalog-img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  object-position: center; /* fokus ke bagian tengah gambar */
+  border-radius: 12px;
+  transition: transform 0.4s ease, opacity 0.3s ease;
 }
 
-.catalog-card:hover .catalog-image {
+
+.catalog-image:hover .catalog-img {
   transform: scale(1.05);
+  opacity: 0.9;
 }
 
-.catalog-content {
-  padding: 1.5rem;
-}
-
-.catalog-title {
+/* Judul dan teks */
+.catalog-section .card-title {
+  font-weight: 600;
   color: var(--gold);
+  margin-top: 0.5rem;
   margin-bottom: 1rem;
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-size: 1.25rem;
 }
 
-.catalog-details {
-  margin-bottom: 1rem;
+.catalog-section .card-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
-.detail-item {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.catalog-section strong {
+  color: var(--light-gold);
 }
 
-.detail-label {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.detail-value {
-  color: var(--white);
-  font-weight: 500;
-  font-size: 0.9rem;
-  text-align: right;
-}
-
-.budget-info {
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.2);
-  border-radius: 10px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  transition: all 0.3s ease;
-}
-
-.budget-info:hover {
-  background: rgba(255, 215, 0, 0.15);
-  transform: translateX(5px);
-}
-
-.budget-title {
-  color: var(--gold);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-}
-
-.budget-range {
-  color: var(--white);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.free-items {
-  background: rgba(106, 17, 203, 0.1);
-  border: 1px solid rgba(106, 17, 203, 0.2);
-  border-radius: 10px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  transition: all 0.3s ease;
-}
-
-.free-items:hover {
-  background: rgba(106, 17, 203, 0.15);
-  transform: translateX(5px);
-}
-
-.free-title {
-  color: var(--light-purple);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-}
-
-.free-item {
-  color: var(--white);
-  font-size: 0.9rem;
-  margin-bottom: 0.3rem;
-  padding-left: 1rem;
-  position: relative;
-}
-
-.free-item::before {
-  content: "•";
-  color: var(--light-purple);
-  position: absolute;
-  left: 0;
-}
-
-.catalog-note {
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.85rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.catalog-badge {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
-  color: var(--dark-blue);
-  padding: 5px 12px;
-  border-radius: 15px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  z-index: 2;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-
-/* Catalog Grid Animation */
-.catalog-item {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Loading State for Catalog */
-.catalog-loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 200px;
-}
-
-.loading-spinner-catalog {
-  width: 40px;
-  height: 40px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top: 3px solid var(--gold);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-/* No Results Message */
-.no-results {
-  text-align: center;
-  padding: 3rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.no-results i {
-  font-size: 3rem;
-  color: var(--gold);
-  margin-bottom: 1rem;
-  display: block;
-}
-
-/* Responsive Design for Catalog */
+/* Responsif (biar tetap rapi di HP) */
 @media (max-width: 768px) {
-  .catalog-section {
-    padding: 60px 0;
+  .catalog-section .service-card {
+    min-height: auto;
+    padding: 1.5rem;
   }
-  
-  .catalog-filter {
-    margin-bottom: 2rem;
-  }
-  
-  .filter-btn {
-    padding: 6px 15px;
-    font-size: 0.85rem;
-    margin: 0 3px 8px;
-  }
-  
+
   .catalog-image {
-    height: 200px;
-  }
-  
-  .catalog-content {
-    padding: 1.25rem;
-  }
-  
-  .catalog-title {
-    font-size: 1.2rem;
-  }
-  
-  .detail-item {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .detail-value {
-    text-align: left;
-    margin-top: 0.2rem;
+    height: 160px;
   }
 }
 
-@media (max-width: 576px) {
-  .catalog-section {
-    padding: 50px 0;
-  }
-  
-  .catalog-image {
-    height: 180px;
-  }
-  
-  .catalog-content {
-    padding: 1rem;
-  }
-  
-  .budget-info,
-  .free-items {
-    padding: 0.75rem;
-  }
-  
-  .filter-btn {
-    width: 100%;
-    margin: 0 0 5px 0;
-  }
-}
+
 
 /* ========== ABOUT SECTION ========== */
 .about-section {
@@ -869,6 +652,23 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
+/* Chart di dalam About Section */
+.about-section .chart-container {
+  margin-top: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.about-section .chart-title {
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+
+
 /* ========== CONTACT SECTION ========== */
 .contact-section {
   padding: 100px 0;
@@ -876,12 +676,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .contact-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border-radius: 30px;
-  padding: 3rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .contact-subtitle {
@@ -951,6 +748,19 @@ h1, h2, h3, h4, h5, h6 {
 .custom-textarea::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
+/* Link Google Maps pada alamat */
+.map-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.map-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+
 
 /* ========== FOOTER ========== */
 .footer-section {
